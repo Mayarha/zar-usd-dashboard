@@ -10,7 +10,7 @@ body {
 }
 
 .container {
-  max-width: 880px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -23,6 +23,12 @@ h1 {
 .subtitle {
   margin: 0.25rem 0 1.5rem;
   color: #616e7c;
+}
+
+.author {
+  margin: 0 0 1rem;
+  color: #7b8794;
+  font-size: 0.8rem;
 }
 
 .ticker {
@@ -43,9 +49,208 @@ h1 {
   font-size: 0.9rem;
 }
 
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.meta-row .meta {
+  margin-top: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #e4e7eb;
+  color: #3e4c59;
+}
+
+.badge.live {
+  background: #d3f9e0;
+  color: #0e6027;
+}
+
+.badge.cached {
+  background: #fef0c7;
+  color: #93370d;
+}
+
+.badge.unavailable {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+.about {
+  margin-top: 1.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-size: 0.9rem;
+  color: #3e4c59;
+}
+
+.about h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+  color: #1f2933;
+}
+
+.about ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.about li {
+  margin-bottom: 0.5rem;
+}
+
+.about a {
+  color: #0b7a75;
+}
+
 .status {
   margin-top: 0.75rem;
   color: #b42318;
   font-size: 0.9rem;
   min-height: 1.1em;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  align-items: stretch;
+}
+
+.columns > .chart-panel,
+.columns > .about {
+  margin-top: 0;
+}
+
+@media (max-width: 800px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-panel {
+  margin-top: 1.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.range-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.range-buttons button {
+  border: 1px solid #cbd2d9;
+  background: #ffffff;
+  color: #1f2933;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.range-buttons button.active {
+  background: #0b7a75;
+  border-color: #0b7a75;
+  color: #ffffff;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 320px;
+}
+
+.chart-panel .status {
+  margin-top: 0.5rem;
+}
+
+/* Fit the whole page into the browser window on desktop screens. */
+@media (min-width: 801px) {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  .container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 1rem 1.25rem;
+  }
+
+  header {
+    flex: none;
+  }
+
+  .subtitle {
+    margin: 0.15rem 0 0.75rem;
+  }
+
+  .ticker {
+    flex: none;
+    padding: 1rem 1.25rem;
+  }
+
+  .rate {
+    font-size: 2rem;
+  }
+
+  .columns {
+    flex: 1;
+    min-height: 0;
+    margin-top: 1rem;
+  }
+
+  .chart-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 1rem 1.25rem;
+  }
+
+  .range-buttons {
+    margin-bottom: 0.6rem;
+  }
+
+  .chart-wrapper {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .about {
+    min-height: 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .about h2 {
+    margin-bottom: 0.5rem;
+  }
+
+  .about li {
+    margin-bottom: 0.35rem;
+  }
 }

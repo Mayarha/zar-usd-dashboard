@@ -11,17 +11,65 @@
     <header>
       <h1>ZAR / USD</h1>
       <p class="subtitle">South African Rand to US Dollar</p>
+      <p class="author">Built by Mayarha. A simple ZAR to USD rate page built as a personal project.</p>
     </header>
 
     <section class="ticker">
       <div id="rate" class="rate">Loading…</div>
-      <div id="updated" class="meta"></div>
+      <div class="meta-row">
+        <span id="data-state" class="badge">Loading</span>
+        <span id="updated" class="meta"></span>
+      </div>
       <div id="status" class="status" role="status"></div>
     </section>
 
-    <!-- Chart and stats panel go here in later steps -->
+    <div class="columns">
+    <section class="chart-panel">
+      <div class="range-buttons" role="group" aria-label="Chart timeframe">
+        <button type="button" data-range="1M" class="active">1M</button>
+        <button type="button" data-range="6M">6M</button>
+        <button type="button" data-range="1Y">1Y</button>
+        <button type="button" data-range="5Y">5Y</button>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="chart" aria-label="ZAR to USD rate history chart"></canvas>
+      </div>
+      <div id="chart-status" class="status" role="status"></div>
+    </section>
+
+    <section class="about">
+      <h2>About this data</h2>
+      <ul>
+        <li>
+          <strong>Source:</strong> European Central Bank reference rates, served by the
+          <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter API</a>.
+          The ECB rates are published by the
+          <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener">ECB</a>.
+        </li>
+        <li>
+          <strong>Update schedule:</strong> one rate per working day, published around 16:00 CET.
+          Weekends and public holidays have no rate, so the chart skips those days.
+        </li>
+        <li>
+          <strong>Timestamps:</strong> the rate date is the day the ECB published the rate.
+          The fetched time is when this page last loaded it.
+        </li>
+        <li>
+          <strong>Limits:</strong> these are ECB reference rates, not tradable prices. They don't
+          show bid/ask spreads, fees, or intraday moves, so they may differ from the rate you
+          get at a bank or exchange.
+        </li>
+        <li>
+          <strong>Raw data:</strong>
+          <a id="raw-latest" href="#" target="_blank" rel="noopener">latest rate</a> ·
+          <a id="raw-history" href="#" target="_blank" rel="noopener">history for the selected range</a>
+        </li>
+      </ul>
+    </section>
+    </div>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
